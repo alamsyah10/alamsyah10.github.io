@@ -1,0 +1,56 @@
+---
+import {site} from '../lib/journal';
+import Icon from '../components/Icon.astro';
+import '../styles/site.css';
+interface Props {title?:string; description?:string; type?:string;}
+const { title = site.title, description=site.description, type='website' }=Astro.props;
+const pageTitle = title+' · '+site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const about=Astro.url.pathname.startsWith('/about');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content={site.name} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:type" content={type} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/images/kyushu.webp',Astro.site)} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
+  <script is:inline>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('journal-theme')==='dark') document.documentElement.dataset.theme='dark';
+    } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="/"><img src="/favicon.svg" height="39" width="39" alt=""/>{site.name}</a>
+    <nav aria-label="Main">
+      <a href="/" aria-current={!about ? 'page' : undefined}>Notes</a>
+      <a href="/about/" aria-current={about ? 'page' : undefined}>About</a>
+      <a href={site.portfolio}>Portfolio</a>
+    </nav>
+    <div class="utilities">
+      <a href={site.github} class="icon" aria-label="GitHub profile" title="GitHub"><Icon name="github" size={23}/></a>
+      <button class="icon theme interactive" aria-label="Switch to dark mode" id="theme" title="Toggle theme"><Icon name="moon" size={21}/><Icon name="sun" size={21}/></button>
+    </div>
+  </header>
+  <main id="content" class="wrap"><slot/></main>
+  <footer class="wrap">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <div><a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a><a href="/rss.xml"><Icon name="rss" size={16}/> RSS</a></div>
+  </footer>
+  <p role="status" id="notice" class="notice"></p>
+  <script src="../lib/interactions.ts"></script>
+</body>
+</html>

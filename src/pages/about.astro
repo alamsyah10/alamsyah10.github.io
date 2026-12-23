@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/journal';
+---
+<Base title="About">
+  <article class="reading about">
+    <div class="story-header">
+      <div><h1>Hi, I’m <em>Alamsyah.</em></h1></div>
+      <img class="ink" src="/images/journal.webp" width="512" height="512" alt="" />
+    </div>
+    <div class="prose">
+      <p>I’m an Indonesian software engineer living in Japan. Most of my work involves Python, APIs, and software that helps people plan things, from shifts in a shop to jobs on a factory floor.</p>
+      <p>I started this journal to give the small things I learn a place to live. Some days that’s a bug I finally understand. Other days it’s a German phrase I want to remember or a line of Japanese that makes a code review sound a little friendlier.</p>
+      <h2>What I’m working on</h2>
+      <p>I’m building <a href={site.github+'/pingmori'}>Pingmori</a>, a tool for checking whether APIs and scheduled jobs are doing what they should. I’m also learning German, one everyday conversation at a time.</p>
+      <p>For longer write-ups on mathematical optimization, visit my <a href={site.portfolio}>optimization portfolio</a>. That’s where I keep my experiments with shift scheduling and constraint programming.</p>
+      <h2>Elsewhere</h2>
+      <p>You can find me on <a href={site.github}>GitHub</a> and <a href={site.linkedin}>LinkedIn</a>, or follow new notes through <a href="/rss.xml">RSS</a>.</p>
+    </div>
+  </article>
+</Base>

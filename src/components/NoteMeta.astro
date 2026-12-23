@@ -1,0 +1,13 @@
+---
+import { displayDate, readTime, type Note } from '../lib/journal';
+interface Props { note:Note }
+const { note }=Astro.props;
+---
+<div class="meta">
+  {note.data.draft && <strong>Draft</strong>}
+  <span class="topic" data-topic={note.data.topic}>{note.data.topic}</span>
+  <span class="sep" aria-hidden="true">·</span>
+  <time datetime={note.data.pubDate.toISOString().slice(0,10)}>{displayDate(note.data.pubDate)}</time>
+  <span class="sep" aria-hidden="true">·</span>
+  <span>{readTime(note)} min read</span>
+</div>

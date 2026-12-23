@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import NoteMeta from '../components/NoteMeta.astro';
+import Save from '../components/Save.astro';
+import { artwork, listNotes, pathFor, topics } from '../lib/journal';
+const notes = await listNotes();
+---
+<Base>
+  <section class="hero">
+    <div>
+      <h1>Learning <em>journal<svg viewBox="0 0 220 14" aria-hidden="true" preserveAspectRatio="none"><path d="M3 12Q104 -3 215 9Q100 2 3 12" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"/></svg></em></h1>
+      <p>Hi, I’m Alamsyah, a software engineer based in Japan. I write about building software, learning German, and the Japanese I use at work and around town.</p>
+    </div>
+    <img class="ink landscape" src="/images/kyushu.webp" width="1774" height="887" fetchpriority="high" alt="A blue local train crossing a river in the hills of Kyushu." />
+  </section>
+  <section id="notes" aria-label="Journal entries">
+    <div class="tools interactive">
+      <div class="filters" role="group" aria-label="Filter notes">
+        {[['All notes','notes'],...topics.map(t=>[t,t]),['Saved','bookmark']].map(([label,icon])=>(
+          <button type="button" data-filter={label} aria-label={label} aria-pressed={label==='All notes'?'true':'false'}>
+            <Icon name={icon} size={18}/>{label}
+          </button>
+        ))}
+      </div>
+      <label class="search">
+        <Icon name="search" size={19}/>
+        <input type="search" id="search" name="search" autocomplete="off" aria-label="Search notes" placeholder="Search notes" maxlength="100" />
+        <kbd>/</kbd>
+      </label>
+    </div>
+    <p class="sr-only" aria-live="polite" id="results"></p>
+    <div class="entries">
+      {notes.map((note,i)=>(
+        <article class="entry" data-entry={note.id} data-category={note.data.topic}
+            data-search={[note.data.topic, note.data.title, note.data.description, note.data.tags.join(' '), note.body || ''].join(' ')}>
+          <div class="thumb"><img class="ink" src={artwork(note)} alt="" width="512" height="512" loading={i<2?'eager':'lazy'}/></div>
+          <div class="summary">
+            <NoteMeta note={note}/>
+            <h2 lang={note.data.lang}><a href={pathFor(note)}>{note.data.title}</a></h2>
+            <p lang={note.data.lang}>{note.data.description}</p>
+          </div>
+          <Save id={note.id} title={note.data.title}/>
+        </article>
+      ))}
+    </div>
+    {notes.length===0 && <p class="empty">The first note is still in the works.</p>}
+    <div id="empty" class="empty" hidden>
+      <h2>No matching notes</h2>
+      <p>Try a different search or topic.</p>
+      <button type="button" id="reset">Show all notes</button>
+    </div>
+  </section>
+</Base>

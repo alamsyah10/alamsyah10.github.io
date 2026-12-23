@@ -1,0 +1,20 @@
+{
+  "name": "alamsyah10.github.io",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "new": "node scripts/new-note.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "test": "npm run build && npm run check:site"
+  },
+  "dependencies": {
+    "astro": "7.3.2",
+    "@fontsource-variable/newsreader": "^5.2.0",
+    "@fontsource-variable/dm-sans": "^5.2.0"
+  }
+}

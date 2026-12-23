@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { listNotes, artwork, pathFor, type Note } from '../../lib/journal';
+import NoteMeta from '../../components/NoteMeta.astro';
+import Save from '../../components/Save.astro';
+import Icon from '../../components/Icon.astro';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const notes=await listNotes();
+  return notes.map(note=>({
+    params:{id:note.id},
+    props: {note, next:notes.find(other=>other.id!==note.id && other.data.topic===note.data.topic) || notes.find(other=>other.id!==note.id)}
+  }));
+}
+interface Props {note:Note; next?:Note}
+const {note,next}=Astro.props;
+const {Content} = await render(note);
+---
+<Base title={note.data.title} description={note.data.description} type="article">
+  <article class="reading">
+    <div class="read-nav">
+      <a href="/#notes" id="return-notes"><Icon name="notes" size={18}/>All notes</a>
+      <div class="actions">
+        <button class="icon interactive" title="Copy link" aria-label="Copy link to this note" id="copy-link"><Icon name="link"/></button>
+        <Save id={note.id} title={note.data.title}/>
+      </div>
+    </div>
+    <div class="story-header">
+      <div>
+        <NoteMeta note={note}/>
+        <h1 lang={note.data.lang}>{note.data.title}</h1>
+      </div>
+      <img src={artwork(note)} class="ink" width="512" height="512" alt="" />
+    </div>
+    <div class="prose" lang={note.data.lang}><Content/></div>
+    {next && <aside>
+      <p>More in {next.data.topic}</p>
+      <h2 lang={next.data.lang}><a href={pathFor(next)}>{next.data.title}</a></h2>
+      <p lang={next.data.lang}>{next.data.description}</p>
+    </aside>}
+  </article>
+</Base>
