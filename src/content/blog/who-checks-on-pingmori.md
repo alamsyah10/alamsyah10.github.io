@@ -6,7 +6,7 @@ topic: Engineering
 lang: en
 tags: [Pingmori, Python, FastAPI, monitoring, background jobs, worker, health checks]
 illustration: computer
-draft: true
+draft: false
 ---
 
 *Engineering notes · 04*
