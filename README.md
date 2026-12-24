@@ -1,75 +1,44 @@
-# Alamsyah Imanudin · Learning journal
+# [Learning journal](https://alamsyah10.github.io/)
 
-An English blog for short notes on German, Japanese, engineering and everyday life. The home page links to the [optimization portfolio](https://alamsyah10.github.io/optimization-portfolio/), which stays in its own repository. This project builds a static Astro site for the root of `https://alamsyah10.github.io/`.
+I’m Alamsyah, an Indonesian software engineer living in Japan. I have a habit of thinking “I’ll remember that” and looking it up again a week later. That’s why I started this journal.
 
-**Before going public** — The posts and their dates are examples written for the preview. Edit or remove the Markdown files in `src/content/blog/`. Review the About page and social links too. The site works with a single note or an empty collection.
+Take 7:30 in German. I couldn’t work out why there was an eight in *halb acht*. Then I said it in Indonesian. *Setengah delapan.* We do exactly the same thing.
 
-## Start locally
+I also write about the Japanese I use at work, everyday life in Japan, and what I’m learning as I build [Pingmori](https://github.com/alamsyah10/pingmori).
 
-Use Node.js 24 and npm. From the directory containing `package.json`, run
+## A few notes
+
+- [Why halb acht makes sense in Indonesian](https://alamsyah10.github.io/notes/halb-acht/)
+- [Two ways to say “I’ll check” at work](https://alamsyah10.github.io/notes/checking-before-the-meeting/)
+- [Why I started building Pingmori](https://alamsyah10.github.io/notes/why-i-started-building-pingmori/)
+- [Things I want to remember](https://alamsyah10.github.io/notes/one-line-notes/)
+
+[All notes](https://alamsyah10.github.io/#notes) · [RSS](https://alamsyah10.github.io/rss.xml) · [Optimization portfolio](https://alamsyah10.github.io/optimization-portfolio/)
+
+## Running the blog locally
+
+I use Astro with Node.js 22.12 or later and npm. From the project root, install the dependencies and start the development server.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local address Astro prints. You can edit notes while the dev server is running.
+## Writing a new note
 
-## Add a note
-
-In another terminal, run one of these commands.
+I keep the dev server running and create the draft from a second terminal in the project root.
 
 ```sh
-npm run new -- "German this week" German
-npm run new -- "Japanese at work" Japanese
-npm run new -- "今週の日本語" Japanese ja
-npm run new -- "What I learned debugging a worker" Engineering
-npm run new -- "A short note from Japan" Life
+npm run new -- "What happens when a job times out?" Engineering
 ```
 
-The command creates a Markdown file under `src/content/blog/` using today's date in Japan. It refuses to overwrite an existing file. Open the new file, replace the description and prompts, then change `draft: true` to `draft: false` when ready.
+This creates a Markdown draft in [src/content/blog](./src/content/blog/) and prints the file path. The filename starts with today’s date in Japan and becomes part of the URL, so I settle on a filename before publishing.
 
-The topic selects the filter. The optional language code identifies the language you write in. For an English note about Japanese, use `topic: Japanese` and `lang: en` (the default). For a note written in Japanese, set `lang: ja`. German text can use `lang: de`.
+The first argument is the title. The second is the topic (`Engineering`, `German`, `Japanese` or `Life`). The optional third argument is the language of the article (`en` by default, `ja` or `de`). For example, I’d use `Japanese` for an English note about Japanese and `Japanese ja` for one written in Japanese.
 
-When writing about a phrase, include the reading and romaji in the text or tags, for example `tags: [確認, かくにん, kakunin]`. Search matches equivalent hiragana, katakana and half-width kana. It does not guess readings or transliterate kanji.
+1. Open the generated file, fill in the description and tags, and replace the prompts below the second `---` with the article.
+2. Leave `draft: true` while writing. The dev server shows drafts, so I can check the article in my browser as I go.
+3. When it’s ready, check `pubDate`, set `draft: false`, then run `npm test` to build and check the site. Use `npm run preview` to see the production build locally.
+4. Commit the Markdown file and push to `main`. [GitHub Actions](https://github.com/alamsyah10/alamsyah10.github.io/actions/workflows/deploy.yml) publishes the site to GitHub Pages.
 
-You can also write Markdown directly. For example, put the following in `src/content/blog/asking-for-directions.md`.
-
-```md
----
-title: "Asking for directions"
-description: "A German question I want to try without looking at my notes."
-pubDate: 2026-12-23
-topic: German
-tags: [A1, travel]
-draft: true
----
-
-**Wo ist der Bahnhof?** Where is the train station?
-
-I want to practice understanding the answer next. Two words to listen for are *links* and *rechts*.
-```
-
-- Use `German`, `Japanese`, `Engineering` or `Life` for the topic. Choose an optional `illustration` from `town`, `station`, `computer`, `signal`, `journal` or `calendar`. Each topic has a default.
-- Keep the filename stable once published. It determines the URL and saved-note ID. Notes sort by date, newest first. Dates are for display and sorting. Future dates do not delay publication.
-- Development mode shows drafts. Production excludes them from the pages, search, RSS and sitemap. **A public repository exposes any committed Markdown, including drafts.** Keep private material outside public Git history.
-- The home page searches the title, description, topic, tags and text. Press `/` to search and `Esc` to clear. Bookmarks and the theme preference are stored in the visitor's browser.
-
-## Check the production version
-
-```sh
-npm test
-npm run preview
-```
-
-Tests build the site, check local links, compare the feed and sitemap with the listed notes, and exercise the search filters. The files to host are in `dist/`.
-
-## Publish later on GitHub Pages
-
-1. Create a user-site repository named `alamsyah10.github.io` under `alamsyah10` when ready. Leave `optimization-portfolio` and the profile README repository untouched.
-2. Put the **contents** of this project at the repository root. Include `.github/workflows/deploy.yml`, `.gitignore` and `package-lock.json`. Keep `node_modules` and `dist` out of Git.
-3. Choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. Push to `main` or run **Deploy to GitHub Pages** manually from **Actions**.
-4. Once the workflow finishes, check the homepage, a note, the Portfolio link and `/rss.xml`. Further pushes to `main` trigger fresh builds.
-
-The production domain for canonical links, the RSS feed and sitemap is in `astro.config.mjs`. Profile details and topic artwork defaults live in `src/lib/journal.ts`. Edit the introduction in `src/pages/index.astro` and the biography in `src/pages/about.astro`. The site bundles its fonts and illustrations locally.
-
+Drafts stay off the live site, but anyone can read them once they’re pushed to this public repository.
