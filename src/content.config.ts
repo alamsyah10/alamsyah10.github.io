@@ -12,7 +12,7 @@ const blog = defineCollection({
     topic: z.enum(topics),
     lang: z.enum(languages).default('en'),
     tags: z.array(z.string()).default([]),
-    illustration: z.enum(['town', 'station', 'computer', 'signal', 'journal', 'calendar']).optional(),
+    illustration: z.enum(['town', 'station', 'computer', 'signal', 'journal', 'calendar', 'tisch', 'wallet']).optional(),
     draft: z.boolean().default(false),
   }),
 });

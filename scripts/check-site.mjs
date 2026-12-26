@@ -21,7 +21,8 @@ for(const id of ids) {
   assert.ok(read(decodeURIComponent(path)+'index.html').includes('id="copy-link"'),path);
 }
 const files = readdirSync('dist',{recursive:true}).filter(x=>x.endsWith('.html'));
-assert.ok(files.includes('404.html') && files.includes('about/index.html'));
+assert.ok(files.includes('404.html'), 'Missing dist/404.html');
+assert.ok(files.includes(join('about', 'index.html')), 'Missing dist/about/index.html');
 for(const file of files){
   const html=read(file);
   assert.match(html,/<h1[\s>]/,file);
